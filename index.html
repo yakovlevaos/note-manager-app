@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Менеджер заметок</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Менеджер заметок</h1>
+      <div class="controls">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Поиск по заголовку..."
+          aria-label="Поиск"
+        />
+        <select id="filterCategory">
+          <option value="all">Все категории</option>
+        </select>
+        <button id="newNoteBtn" title="Новая заметка">Новая заметка (N)</button>
+        <button id="exportBtn" title="Экспорт заметок">Экспорт</button>
+        <input
+          id="importFile"
+          type="file"
+          accept=".json"
+          style="display: none"
+        />
+        <button id="importBtn" title="Импорт заметок">Импорт</button>
+        <button id="themeToggle" title="Переключить тему">🌙</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <aside class="sidebar">
+        <h2>Категории</h2>
+        <ul id="categoryList" class="category-list"></ul>
+        <hr />
+        <div class="sort-block">
+          <h3>Сортировка</h3>
+          <select
+            id="sortSelect"
+            aria-label="Сортировка заметок"
+            class="sort-select"
+          >
+            <option value="modified_desc">По дате изменения (новые)</option>
+            <option value="modified_asc">По дате изменения (старые)</option>
+            <option value="deadline_asc">По дедлайну (ближайшие)</option>
+            <option value="title_asc">По названию A→Z</option>
+            <option value="title_desc">По названию Z→A</option>
+          </select>
+        </div>
+      </aside>
+
+      <section class="notes-area">
+        <div id="notesGrid" class="notes-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- Modals -->
+    <div
+      id="modalOverlay"
+      class="modal-overlay hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+    >
+      <div id="noteModal" class="modal" role="document">
+        <header class="modal-header">
+          <h2 id="modalTitle">Новая заметка</h2>
+          <button id="closeModalBtn" class="close-btn" aria-label="Закрыть">
+            &times;
+          </button>
+        </header>
+        <form id="noteForm" class="modal-body">
+          <label
+            >Заголовок:<input id="noteTitle" name="title" type="text" required
+          /></label>
+          <label
+            >Категория:
+            <select id="noteCategory" name="category">
+              <option value="Учёба">Учёба</option>
+              <option value="Работа">Работа</option>
+              <option value="Личное">Личное</option>
+              <option value="Другие">Другие</option>
+            </select>
+          </label>
+          <label
+            >Текст заметки:<textarea
+              id="noteContent"
+              name="content"
+              rows="8"
+              required
+            ></textarea>
+          </label>
+          <label
+            >Напоминание (дата и время):<input
+              id="noteDeadline"
+              name="deadline"
+              type="datetime-local"
+          /></label>
+          <div class="modal-footer">
+            <button type="submit" id="saveNoteBtn">Сохранить (Ctrl+S)</button>
+            <button type="button" id="deleteNoteBtn" class="danger">
+              Удалить
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toastContainer" aria-live="polite" class="toast-container"></div>
+
+    <template id="noteCardTemplate">
+      <article class="note-card" tabindex="0">
+        <header>
+          <h3 class="note-title"></h3>
+          <div class="note-meta">
+            <span class="note-category"></span><span class="note-time"></span>
+          </div>
+        </header>
+        <section class="note-body"></section>
+        <footer class="note-actions">
+          <div class="note-deadline"></div>
+          <div class="actions-right">
+            <button class="edit-btn" title="Редактировать">✎</button>
+            <button class="delete-btn" title="Удалить">🗑</button>
+          </div>
+        </footer>
+      </article>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
